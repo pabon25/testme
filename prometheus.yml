@@ -1,0 +1,15 @@
+# Global Prometheus configuration
+global:
+  # Prometheus collects metrics every 15 seconds
+  scrape_interval: 15s
+
+# Define the applications/services that Prometheus monitors
+scrape_configs:
+
+  # Monitor Prometheus itself
+  - job_name: "prometheus"
+
+    # Prometheus endpoint
+    static_configs:
+      - targets: ["prometheus:9090"]
+
